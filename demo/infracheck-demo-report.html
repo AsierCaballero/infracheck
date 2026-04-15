@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>infracheck Report — examples/bad</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+  .container{max-width:1200px;margin:0 auto;padding:2rem}
+  header{background:linear-gradient(135deg,#1e3a5f,#0f172a);padding:2rem;border-radius:12px;margin-bottom:2rem;border:1px solid #1e40af}
+  header h1{font-size:1.8rem;color:#60a5fa;margin-bottom:.25rem}
+  header .meta{color:#94a3b8;font-size:.9rem}
+  .score-section{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:1rem;margin-bottom:2rem}
+  .score-card{background:#1e293b;border-radius:10px;padding:1.5rem;text-align:center;border:1px solid #334155}
+  .score-card .num{font-size:2.5rem;font-weight:700;line-height:1}
+  .score-card .label{color:#94a3b8;font-size:.85rem;margin-top:.5rem}
+  .score-main{background:#1e293b;border-radius:10px;padding:1.5rem;border:1px solid #334155;display:flex;flex-direction:column;justify-content:center}
+  .score-num{font-size:3rem;font-weight:800;color:#dc2626}
+  .score-bar-bg{height:8px;background:#334155;border-radius:4px;margin:.75rem 0}
+  .score-bar{height:8px;background:#dc2626;border-radius:4px;width:0%;transition:width 1s ease}
+  .badge{display:inline-block;padding:.2rem .6rem;border-radius:4px;font-size:.75rem;font-weight:600;color:#fff;white-space:nowrap}
+  .cat-badge{display:inline-block;padding:.2rem .6rem;border-radius:4px;font-size:.75rem;font-weight:500;white-space:nowrap}
+  .rule-id{background:#1e3a5f;color:#60a5fa;padding:.1rem .4rem;border-radius:3px;font-size:.8rem;font-family:monospace}
+  section{background:#1e293b;border-radius:10px;padding:1.5rem;margin-bottom:2rem;border:1px solid #334155}
+  section h2{font-size:1.1rem;margin-bottom:1rem;color:#e2e8f0}
+  table{width:100%;border-collapse:collapse;font-size:.875rem}
+  th{text-align:left;padding:.75rem .5rem;border-bottom:2px solid #334155;color:#94a3b8;font-weight:600;white-space:nowrap}
+  td{padding:.6rem .5rem;border-bottom:1px solid #1e293b;vertical-align:top}
+  tr:hover td{background:#0f172a}
+  .mono{font-family:monospace;font-size:.8rem;color:#94a3b8}
+  .rec-card{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+  .rec-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap}
+  .rec-desc{color:#94a3b8;font-size:.875rem;margin-bottom:.75rem}
+  .rec-fix{background:#1e293b;border-left:3px solid #3b82f6;padding:.75rem;border-radius:0 6px 6px 0;font-size:.875rem;margin-bottom:.5rem}
+  .rec-refs{font-size:.8rem;color:#64748b;margin-top:.5rem}
+  .rec-refs a{color:#60a5fa;text-decoration:none}
+  .fix-example{background:#020817;border:1px solid #334155;border-radius:6px;padding:1rem;overflow-x:auto;margin:.5rem 0}
+  .fix-example code{font-size:.8rem;color:#a5f3fc;font-family:monospace}
+  footer{text-align:center;color:#475569;font-size:.8rem;padding:1rem}
+  @media(max-width:768px){.score-section{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🔍 infracheck Report</h1>
+    <div class="meta">
+      Path: <strong>examples/bad</strong> &nbsp;·&nbsp;
+      Files scanned: <strong>3</strong> &nbsp;·&nbsp;
+      Generated: <strong>2026-04-06 06:35 UTC</strong> &nbsp;·&nbsp;
+      Duration: <strong>9ms</strong>
+      
+    </div>
+  </header>
+
+  <div class="score-section">
+    <div class="score-main score-card">
+      <div class="score-num">0<span style="font-size:1.5rem;color:#94a3b8">/100</span></div>
+      <div class="score-bar-bg"><div class="score-bar"></div></div>
+      <div class="label" style="color:#dc2626">Critical issues found</div>
+    </div>
+    <div class="score-card">
+      <div class="num" style="color:#dc2626">10</div>
+      <div class="label">🔴 Critical</div>
+    </div>
+    <div class="score-card">
+      <div class="num" style="color:#ea580c">24</div>
+      <div class="label">🟠 High</div>
+    </div>
+    <div class="score-card">
+      <div class="num" style="color:#d97706">29</div>
+      <div class="label">🟡 Medium</div>
+    </div>
+    <div class="score-card">
+      <div class="num" style="color:#0891b2">44</div>
+      <div class="label">🔵 Low</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>📋 Findings (107)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th><th>Category</th><th>Rule</th>
+          <th>Resource</th><th>File:Line</th><th>Issue</th>
+        </tr>
+      </thead>
+      <tbody>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-001</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>S3 bucket with public ACL — acl = public-read</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-EC2-003</code></td>
+                  <td class="mono">aws_security_group.bad_sg</td>
+                  <td class="mono">aws.tf:56</td>
+                  <td>Security group allows unrestricted inbound access — port 22 open to internet</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-EC2-003</code></td>
+                  <td class="mono">aws_security_group.bad_sg</td>
+                  <td class="mono">aws.tf:56</td>
+                  <td>Security group allows unrestricted inbound access — port 3389 open to internet</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-RDS-003</code></td>
+                  <td class="mono">aws_db_instance.bad_rds</td>
+                  <td class="mono">aws.tf:111</td>
+                  <td>RDS instance publicly accessible</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">G001</code></td>
+                  <td class="mono">(global)</td>
+                  <td class="mono">aws.tf:115</td>
+                  <td>Hardcoded sensitive value — Hardcoded password</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-NET-001</code></td>
+                  <td class="mono">azurerm_network_security_group.bad</td>
+                  <td class="mono">azure.tf:25</td>
+                  <td>NSG rule allows all inbound traffic</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-NET-002</code></td>
+                  <td class="mono">azurerm_network_security_group.bad</td>
+                  <td class="mono">azure.tf:25</td>
+                  <td>NSG allows SSH/RDP from internet — port * from internet</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-NET-002</code></td>
+                  <td class="mono">azurerm_network_security_rule.bad_ssh</td>
+                  <td class="mono">azure.tf:44</td>
+                  <td>NSG allows SSH/RDP from internet — port 22 from internet</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-DB-002</code></td>
+                  <td class="mono">azurerm_mssql_firewall_rule.bad</td>
+                  <td class="mono">azure.tf:140</td>
+                  <td>SQL Server firewall rule allows all Azure IPs or internet</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-GCS-001</code></td>
+                  <td class="mono">google_storage_bucket_iam_member.bad_public</td>
+                  <td class="mono">gcp.tf:11</td>
+                  <td>GCS bucket is publicly accessible</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-002</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>S3 bucket missing public access block</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-003</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>S3 bucket without server-side encryption</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-002</code></td>
+                  <td class="mono">aws_s3_bucket.bad_bare</td>
+                  <td class="mono">aws.tf:32</td>
+                  <td>S3 bucket missing public access block</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-003</code></td>
+                  <td class="mono">aws_s3_bucket.bad_bare</td>
+                  <td class="mono">aws.tf:32</td>
+                  <td>S3 bucket without server-side encryption</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-EC2-001</code></td>
+                  <td class="mono">aws_instance.bad_web</td>
+                  <td class="mono">aws.tf:45</td>
+                  <td>EC2 instance does not enforce IMDSv2</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-EC2-002</code></td>
+                  <td class="mono">aws_instance.bad_web</td>
+                  <td class="mono">aws.tf:45</td>
+                  <td>EC2 EBS root volume not encrypted — root_block_device not encrypted</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-IAM-002</code></td>
+                  <td class="mono">aws_iam_access_key.bad_key</td>
+                  <td class="mono">aws.tf:100</td>
+                  <td>IAM user access key defined in Terraform</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-IAM-003</code></td>
+                  <td class="mono">aws_iam_role_policy_attachment.bad_admin</td>
+                  <td class="mono">aws.tf:105</td>
+                  <td>IAM role attached to AdministratorAccess managed policy</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">AWS-RDS-001</code></td>
+                  <td class="mono">aws_db_instance.bad_rds</td>
+                  <td class="mono">aws.tf:111</td>
+                  <td>RDS without automated backups — backup_retention_period = 0 (backups disabled)</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-RDS-002</code></td>
+                  <td class="mono">aws_db_instance.bad_rds</td>
+                  <td class="mono">aws.tf:111</td>
+                  <td>RDS instance storage not encrypted</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-NET-001</code></td>
+                  <td class="mono">aws_eks_cluster.bad_eks</td>
+                  <td class="mono">aws.tf:131</td>
+                  <td>EKS cluster API server endpoint publicly accessible — unrestricted public endpoint</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-NET-004</code></td>
+                  <td class="mono">aws_lb_listener.bad_http</td>
+                  <td class="mono">aws.tf:154</td>
+                  <td>ALB listener using HTTP (not HTTPS) — port 80</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-LOG-004</code></td>
+                  <td class="mono">aws_guardduty_detector.bad</td>
+                  <td class="mono">aws.tf:185</td>
+                  <td>GuardDuty detector disabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-ST-001</code></td>
+                  <td class="mono">azurerm_storage_account.bad</td>
+                  <td class="mono">azure.tf:13</td>
+                  <td>Storage Account does not enforce HTTPS</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-ST-003</code></td>
+                  <td class="mono">azurerm_storage_account.bad</td>
+                  <td class="mono">azure.tf:13</td>
+                  <td>Storage Account allows public blob access</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-NET-003</code></td>
+                  <td class="mono">azurerm_linux_web_app.bad</td>
+                  <td class="mono">azure.tf:59</td>
+                  <td>App Service does not enforce HTTPS</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-COM-001</code></td>
+                  <td class="mono">azurerm_kubernetes_cluster.bad</td>
+                  <td class="mono">azure.tf:72</td>
+                  <td>AKS cluster without RBAC enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-COM-005</code></td>
+                  <td class="mono">azurerm_linux_virtual_machine.bad</td>
+                  <td class="mono">azure.tf:106</td>
+                  <td>Azure VM OS disk without encryption</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-DB-003</code></td>
+                  <td class="mono">azurerm_postgresql_server.bad</td>
+                  <td class="mono">azure.tf:148</td>
+                  <td>Azure PostgreSQL server without SSL enforcement</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-IAM-001</code></td>
+                  <td class="mono">google_project_iam_member.bad_editor</td>
+                  <td class="mono">gcp.tf:55</td>
+                  <td>GCP primitive IAM role used (Owner/Editor/Viewer) — role = roles/editor</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-IAM-002</code></td>
+                  <td class="mono">google_service_account_iam_binding.bad_admin</td>
+                  <td class="mono">gcp.tf:62</td>
+                  <td>Service account with admin or editor role — role = roles/iam.serviceAccountAdmin</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-SQL-001</code></td>
+                  <td class="mono">google_sql_database_instance.bad</td>
+                  <td class="mono">gcp.tf:78</td>
+                  <td>Cloud SQL instance with public IP</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-SQL-002</code></td>
+                  <td class="mono">google_sql_database_instance.bad</td>
+                  <td class="mono">gcp.tf:78</td>
+                  <td>Cloud SQL instance without SSL required</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#ea580c">HIGH</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">GCP-SQL-003</code></td>
+                  <td class="mono">google_sql_database_instance.bad</td>
+                  <td class="mono">gcp.tf:78</td>
+                  <td>Cloud SQL instance without automated backups</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">G005</code></td>
+                  <td class="mono">terraform</td>
+                  <td class="mono">aws.tf:8</td>
+                  <td>No remote backend configured</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">AWS-S3-004</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>S3 bucket versioning not enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-S3-005</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>S3 bucket access logging not enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-006</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>S3 bucket policy does not enforce TLS</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">AWS-S3-004</code></td>
+                  <td class="mono">aws_s3_bucket.bad_bare</td>
+                  <td class="mono">aws.tf:32</td>
+                  <td>S3 bucket versioning not enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-S3-005</code></td>
+                  <td class="mono">aws_s3_bucket.bad_bare</td>
+                  <td class="mono">aws.tf:32</td>
+                  <td>S3 bucket access logging not enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-S3-006</code></td>
+                  <td class="mono">aws_s3_bucket.bad_bare</td>
+                  <td class="mono">aws.tf:32</td>
+                  <td>S3 bucket policy does not enforce TLS</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">AWS-RDS-004</code></td>
+                  <td class="mono">aws_db_instance.bad_rds</td>
+                  <td class="mono">aws.tf:111</td>
+                  <td>RDS instance without deletion protection</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">AWS-RDS-005</code></td>
+                  <td class="mono">aws_db_instance.bad_rds</td>
+                  <td class="mono">aws.tf:111</td>
+                  <td>RDS instance not configured for Multi-AZ</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-NET-002</code></td>
+                  <td class="mono">aws_eks_cluster.bad_eks</td>
+                  <td class="mono">aws.tf:131</td>
+                  <td>EKS cluster control plane logging not enabled — missing log types: api, audit, authenticator, controllermanager, scheduler</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-NET-005</code></td>
+                  <td class="mono">aws_vpc.bad_vpc</td>
+                  <td class="mono">aws.tf:167</td>
+                  <td>VPC without flow logs</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-LOG-001</code></td>
+                  <td class="mono">aws_cloudtrail.bad_trail</td>
+                  <td class="mono">aws.tf:176</td>
+                  <td>CloudTrail trail without KMS encryption</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-LOG-002</code></td>
+                  <td class="mono">aws_cloudtrail.bad_trail</td>
+                  <td class="mono">aws.tf:176</td>
+                  <td>CloudTrail not configured for multi-region logging — is_multi_region_trail = false; include_global_service_events = false</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-LOG-005</code></td>
+                  <td class="mono">aws_kms_key.bad_key</td>
+                  <td class="mono">aws.tf:190</td>
+                  <td>KMS key without automatic rotation</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-ST-002</code></td>
+                  <td class="mono">azurerm_storage_account.bad</td>
+                  <td class="mono">azure.tf:13</td>
+                  <td>Storage Account minimum TLS version below 1.2 — min_tls_version = TLS1_0</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-ST-004</code></td>
+                  <td class="mono">azurerm_storage_account.bad</td>
+                  <td class="mono">azure.tf:13</td>
+                  <td>Storage Account network access not restricted — no network_rules block</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-COM-002</code></td>
+                  <td class="mono">azurerm_kubernetes_cluster.bad</td>
+                  <td class="mono">azure.tf:72</td>
+                  <td>AKS cluster without network policy</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-COM-003</code></td>
+                  <td class="mono">azurerm_kubernetes_cluster.bad</td>
+                  <td class="mono">azure.tf:72</td>
+                  <td>AKS API server not restricted to authorized IPs</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-NET-004</code></td>
+                  <td class="mono">azurerm_key_vault.bad</td>
+                  <td class="mono">azure.tf:93</td>
+                  <td>Key Vault network access not restricted — no network_acls block</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">AZ-COM-004</code></td>
+                  <td class="mono">azurerm_key_vault.bad</td>
+                  <td class="mono">azure.tf:93</td>
+                  <td>Key Vault without purge protection — purge_protection_enabled not set; soft_delete_retention_days = 0 (min 7)</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-DB-001</code></td>
+                  <td class="mono">azurerm_mssql_server.bad</td>
+                  <td class="mono">azure.tf:129</td>
+                  <td>Azure SQL Server minimum TLS version below 1.2 — minimum_tls_version = 1.0</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AZ-MON-001</code></td>
+                  <td class="mono">azurerm_monitor_log_profile.bad</td>
+                  <td class="mono">azure.tf:163</td>
+                  <td>Azure Monitor Activity Log retention below 365 days — retention_days = 30 &lt; 365</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AZ-MON-002</code></td>
+                  <td class="mono">azurerm_security_center_subscription_pricing.bad</td>
+                  <td class="mono">azure.tf:177</td>
+                  <td>Microsoft Defender for Cloud not enabled for resource type — tier = Free for VirtualMachines</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">GCP-GCS-003</code></td>
+                  <td class="mono">google_storage_bucket.bad_public</td>
+                  <td class="mono">gcp.tf:11</td>
+                  <td>GCS bucket versioning not enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#2563eb20;color:#2563eb">♻️ Reliability</span></td>
+                  <td><code class="rule-id">GCP-GCS-003</code></td>
+                  <td class="mono">google_storage_bucket.bad</td>
+                  <td class="mono">gcp.tf:19</td>
+                  <td>GCS bucket versioning not enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-GCE-001</code></td>
+                  <td class="mono">google_compute_instance.bad</td>
+                  <td class="mono">gcp.tf:29</td>
+                  <td>GCE instance without OS Login enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-GCE-002</code></td>
+                  <td class="mono">google_compute_instance.bad</td>
+                  <td class="mono">gcp.tf:29</td>
+                  <td>GCE instance has a public IP address</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">GCP-IAM-003</code></td>
+                  <td class="mono">google_project.bad_editor</td>
+                  <td class="mono">gcp.tf:55</td>
+                  <td>GCP project audit logs not configured</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#d97706">MEDIUM</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">GCP-IAM-003</code></td>
+                  <td class="mono">google_project.main</td>
+                  <td class="mono">gcp.tf:69</td>
+                  <td>GCP project audit logs not configured</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G004</code></td>
+                  <td class="mono">provider.aws</td>
+                  <td class="mono">aws.tf:13</td>
+                  <td>Provider version not pinned — version not pinned</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_s3_bucket.bad_public</td>
+                  <td class="mono">aws.tf:21</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_s3_bucket.bad_bare</td>
+                  <td class="mono">aws.tf:32</td>
+                  <td>Missing required resource tags — missing keys: environment, owner, project</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_instance.bad_web</td>
+                  <td class="mono">aws.tf:45</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_security_group.bad_sg</td>
+                  <td class="mono">aws.tf:56</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">AWS-EC2-004</code></td>
+                  <td class="mono">aws_security_group.bad_sg</td>
+                  <td class="mono">aws.tf:56</td>
+                  <td>Security group allows all outbound traffic</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_iam_role_policy.bad_policy</td>
+                  <td class="mono">aws.tf:86</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_iam_access_key.bad_key</td>
+                  <td class="mono">aws.tf:100</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_iam_role_policy_attachment.bad_admin</td>
+                  <td class="mono">aws.tf:105</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_db_instance.bad_rds</td>
+                  <td class="mono">aws.tf:111</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_eks_cluster.bad_eks</td>
+                  <td class="mono">aws.tf:131</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_lb.bad_alb</td>
+                  <td class="mono">aws.tf:146</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-NET-003</code></td>
+                  <td class="mono">aws_lb.bad_alb</td>
+                  <td class="mono">aws.tf:146</td>
+                  <td>ALB/ELB without access logs enabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_lb_listener.bad_http</td>
+                  <td class="mono">aws.tf:154</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_vpc.bad_vpc</td>
+                  <td class="mono">aws.tf:167</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_cloudtrail.bad_trail</td>
+                  <td class="mono">aws.tf:176</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">AWS-LOG-003</code></td>
+                  <td class="mono">aws_cloudtrail.bad_trail</td>
+                  <td class="mono">aws.tf:176</td>
+                  <td>CloudTrail log file validation disabled</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_guardduty_detector.bad</td>
+                  <td class="mono">aws.tf:185</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_kms_key.bad_key</td>
+                  <td class="mono">aws.tf:190</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">aws_lambda_function.bad_lambda</td>
+                  <td class="mono">aws.tf:196</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">AWS-LOG-006</code></td>
+                  <td class="mono">aws_lambda_function.bad_lambda</td>
+                  <td class="mono">aws.tf:196</td>
+                  <td>Lambda function without X-Ray tracing</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_storage_account.bad</td>
+                  <td class="mono">azure.tf:13</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_network_security_group.bad</td>
+                  <td class="mono">azure.tf:25</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_network_security_rule.bad_ssh</td>
+                  <td class="mono">azure.tf:44</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_linux_web_app.bad</td>
+                  <td class="mono">azure.tf:59</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_kubernetes_cluster.bad</td>
+                  <td class="mono">azure.tf:72</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_key_vault.bad</td>
+                  <td class="mono">azure.tf:93</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_linux_virtual_machine.bad</td>
+                  <td class="mono">azure.tf:106</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_mssql_server.bad</td>
+                  <td class="mono">azure.tf:129</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_mssql_firewall_rule.bad</td>
+                  <td class="mono">azure.tf:140</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_postgresql_server.bad</td>
+                  <td class="mono">azure.tf:148</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_monitor_log_profile.bad</td>
+                  <td class="mono">azure.tf:163</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">azurerm_security_center_subscription_pricing.bad</td>
+                  <td class="mono">azure.tf:177</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_storage_bucket_iam_member.bad_public</td>
+                  <td class="mono">gcp.tf:11</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">GCP-GCS-002</code></td>
+                  <td class="mono">google_storage_bucket.bad_public</td>
+                  <td class="mono">gcp.tf:11</td>
+                  <td>GCS bucket without access logging</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_storage_bucket.bad</td>
+                  <td class="mono">gcp.tf:19</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">GCP-GCS-002</code></td>
+                  <td class="mono">google_storage_bucket.bad</td>
+                  <td class="mono">gcp.tf:19</td>
+                  <td>GCS bucket without access logging</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_compute_instance.bad</td>
+                  <td class="mono">gcp.tf:29</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#7c3aed20;color:#7c3aed">🔒 Security</span></td>
+                  <td><code class="rule-id">GCP-GCE-004</code></td>
+                  <td class="mono">google_compute_instance.bad</td>
+                  <td class="mono">gcp.tf:29</td>
+                  <td>GCE instance without Shielded VM features</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_compute_disk.bad</td>
+                  <td class="mono">gcp.tf:47</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#b4530920;color:#b45309">📜 Compliance</span></td>
+                  <td><code class="rule-id">GCP-GCE-003</code></td>
+                  <td class="mono">google_compute_disk.bad</td>
+                  <td class="mono">gcp.tf:47</td>
+                  <td>GCE disk without customer-managed encryption key</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_service_account_iam_binding.bad_admin</td>
+                  <td class="mono">gcp.tf:62</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_project.main</td>
+                  <td class="mono">gcp.tf:69</td>
+                  <td>Missing required resource tags</td>
+                </tr>
+                <tr>
+                  <td><span class="badge" style="background:#0891b2">LOW</span></td>
+                  <td><span class="cat-badge" style="background:#64748b20;color:#64748b">📋 Best Practice</span></td>
+                  <td><code class="rule-id">G002</code></td>
+                  <td class="mono">google_sql_database_instance.bad</td>
+                  <td class="mono">gcp.tf:78</td>
+                  <td>Missing required resource tags</td>
+                </tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🔧 Recommendations</h2>
+    
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">AWS-S3-001</code>
+                    <strong>S3 bucket with public ACL — acl = public-read</strong>
+                  </div>
+                  <p class="rec-desc">A public ACL (public-read, public-read-write, authenticated-read) makes the bucket or its objects accessible from the internet. Public S3 buckets are among the most common causes of cloud data breaches.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set acl = 'private' (or remove the ACL attribute). Add an aws_s3_bucket_public_access_block resource with all four flags = true. If public access is intentional (static website), add explicit bucket policy restricting allowed operations.</div>
+                  <pre class="fix-example"><code>resource &quot;aws_s3_bucket_public_access_block&quot; &quot;example&quot; {
+  bucket                  = aws_s3_bucket.example.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}</code></pre>
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">AWS-EC2-003</code>
+                    <strong>Security group allows unrestricted inbound access — port 22 open to internet</strong>
+                  </div>
+                  <p class="rec-desc">An inbound rule allowing 0.0.0.0/0 (IPv4) or ::/0 (IPv6) on sensitive ports (22/SSH, 3389/RDP, 1433/MSSQL, 3306/MySQL, 5432/PostgreSQL, 27017/MongoDB) exposes the resource to internet scanning and brute-force attacks.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Restrict cidr_blocks to known VPN/office IP ranges. For SSH access, prefer AWS Systems Manager Session Manager (no open port needed). For databases, use VPC security groups and private subnets.</div>
+                  
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html</a><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">AWS-RDS-003</code>
+                    <strong>RDS instance publicly accessible</strong>
+                  </div>
+                  <p class="rec-desc">publicly_accessible = true places the RDS endpoint on a public subnet and allows connections from the internet (subject to security group rules). This dramatically increases the attack surface for database exploitation.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set publicly_accessible = false and place RDS in private subnets. Use a bastion host, AWS Systems Manager, or application-tier connection pooling for administrative access.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">G001</code>
+                    <strong>Hardcoded sensitive value — Hardcoded password</strong>
+                  </div>
+                  <p class="rec-desc">A sensitive attribute (password, secret, API key, token, private key) contains a hardcoded plain-text value. This is a critical security risk as credentials committed to VCS are easily compromised.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Use variable with sensitive = true, a secrets manager reference (var.db_password, data.aws_secretsmanager_secret_version.x.secret_string), or an environment variable. Never commit credentials to source control.</div>
+                  <pre class="fix-example"><code># BAD
+resource &quot;aws_db_instance&quot; &quot;db&quot; {
+  password = &quot;MySuperSecret123!&quot;
+}
+
+# GOOD
+variable &quot;db_password&quot; {
+  type      = string
+  sensitive = true
+}
+
+resource &quot;aws_db_instance&quot; &quot;db&quot; {
+  password = var.db_password
+}</code></pre>
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">https://cwe.mitre.org/data/definitions/798.html</a><a href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/" target="_blank" rel="noopener">https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">AZ-NET-001</code>
+                    <strong>NSG rule allows all inbound traffic</strong>
+                  </div>
+                  <p class="rec-desc">A network security rule with source_address_prefix = '*' and destination_port_range = '*' is equivalent to having no firewall. This exposes all resources behind the NSG to the internet.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Replace wildcard rules with specific port/protocol/source combinations. Apply the principle of least privilege. Use Azure Firewall or Application Gateway WAF for internet-facing workloads.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">AZ-NET-002</code>
+                    <strong>NSG allows SSH/RDP from internet — port * from internet</strong>
+                  </div>
+                  <p class="rec-desc">NSG rules permitting port 22 (SSH) or 3389 (RDP) from any source expose virtual machines to brute-force, credential stuffing, and exploitation of remote desktop vulnerabilities (BlueKeep, etc.).</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Restrict source_address_prefix to specific IP ranges. Prefer Azure Bastion for secure RDP/SSH without exposing ports to internet. Use Just-in-Time VM Access for on-demand port opening.</div>
+                  
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://docs.microsoft.com/en-us/azure/security-center/just-in-time-explained" target="_blank" rel="noopener">https://docs.microsoft.com/en-us/azure/security-center/just-in-time-explained</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">AZ-DB-002</code>
+                    <strong>SQL Server firewall rule allows all Azure IPs or internet</strong>
+                  </div>
+                  <p class="rec-desc">A firewall rule with start_ip = 0.0.0.0 and end_ip = 255.255.255.255 (or 0.0.0.0/0.0.0.0 pattern) exposes the SQL Server to the entire internet.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Restrict firewall rules to specific IP ranges. Use Private Endpoints to eliminate public network access entirely.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#dc2626">CRITICAL</span>
+                    <code class="rule-id">GCP-GCS-001</code>
+                    <strong>GCS bucket is publicly accessible</strong>
+                  </div>
+                  <p class="rec-desc">Granting allUsers or allAuthenticatedUsers in a bucket IAM binding makes the bucket readable or writable by anyone on the internet. GCS data breaches from misconfigured public buckets are extremely common.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Remove allUsers and allAuthenticatedUsers from google_storage_bucket_iam_binding and google_storage_bucket_iam_member. Use Signed URLs or Signed Policy Documents for temporary public access.</div>
+                  
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://cloud.google.com/storage/docs/access-control/making-data-public" target="_blank" rel="noopener">https://cloud.google.com/storage/docs/access-control/making-data-public</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-S3-002</code>
+                    <strong>S3 bucket missing public access block</strong>
+                  </div>
+                  <p class="rec-desc">Without an aws_s3_bucket_public_access_block resource, individual object ACLs or bucket policies could make the bucket public even if not intended.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add aws_s3_bucket_public_access_block with block_public_acls, block_public_policy, ignore_public_acls, restrict_public_buckets all set to true.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-S3-003</code>
+                    <strong>S3 bucket without server-side encryption</strong>
+                  </div>
+                  <p class="rec-desc">Unencrypted S3 buckets expose data at rest if access controls are misconfigured or credentials are compromised. AWS now enables SSE-S3 by default for new buckets, but explicit KMS encryption is best practice for sensitive data.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add aws_s3_bucket_server_side_encryption_configuration with SSE-KMS. Use a dedicated KMS key with rotation enabled.</div>
+                  <pre class="fix-example"><code>resource &quot;aws_s3_bucket_server_side_encryption_configuration&quot; &quot;example&quot; {
+  bucket = aws_s3_bucket.example.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = &quot;aws:kms&quot;
+      kms_master_key_id = aws_kms_key.s3.arn
+    }
+    bucket_key_enabled = true
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-EC2-001</code>
+                    <strong>EC2 instance does not enforce IMDSv2</strong>
+                  </div>
+                  <p class="rec-desc">IMDSv1 is vulnerable to SSRF (Server-Side Request Forgery) attacks that can expose the instance IAM role credentials to an attacker. IMDSv2 requires session-oriented authentication, mitigating this attack vector.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add metadata_options { http_tokens = 'required' http_endpoint = 'enabled' http_put_response_hop_limit = 1 } to all aws_instance resources. For IMDSv2 compliance at account level, use aws_ec2_instance_metadata_defaults.</div>
+                  <pre class="fix-example"><code>resource &quot;aws_instance&quot; &quot;web&quot; {
+  ami           = data.aws_ami.amazon_linux.id
+  instance_type = &quot;t3.micro&quot;
+
+  metadata_options {
+    http_endpoint               = &quot;enabled&quot;
+    http_tokens                 = &quot;required&quot;
+    http_put_response_hop_limit = 1
+  }
+}</code></pre>
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-EC2-002</code>
+                    <strong>EC2 EBS root volume not encrypted — root_block_device not encrypted</strong>
+                  </div>
+                  <p class="rec-desc">Unencrypted EBS volumes expose data at rest. If a snapshot is shared accidentally or credentials are compromised, data can be accessed in plaintext.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set encrypted = true on the root_block_device and all ebs_block_device blocks. Enable account-level EBS encryption by default via aws_ebs_encryption_by_default.</div>
+                  <pre class="fix-example"><code>resource &quot;aws_instance&quot; &quot;web&quot; {
+  root_block_device {
+    volume_size = 20
+    encrypted   = true
+    kms_key_id  = aws_kms_key.ebs.arn
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-IAM-002</code>
+                    <strong>IAM user access key defined in Terraform</strong>
+                  </div>
+                  <p class="rec-desc">Defining IAM access keys in Terraform stores the secret access key in state files. Long-lived access keys are a primary target for credential theft and should be avoided in favour of role-based access.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Use IAM roles with instance profiles, ECS task roles, or Lambda execution roles instead of long-lived access keys. If keys are unavoidable, rotate them at least every 90 days and use AWS Secrets Manager to store them.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-IAM-003</code>
+                    <strong>IAM role attached to AdministratorAccess managed policy</strong>
+                  </div>
+                  <p class="rec-desc">Attaching the AWS-managed AdministratorAccess policy grants full account access. This should be limited to break-glass emergency roles with MFA enforcement.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Replace AdministratorAccess with a scoped custom policy. If admin access is needed, require MFA via a condition in the trust policy and enable CloudTrail logging.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-RDS-001</code>
+                    <strong>RDS without automated backups — backup_retention_period = 0 (backups disabled)</strong>
+                  </div>
+                  <p class="rec-desc">backup_retention_period = 0 disables automated backups entirely. A single bad deployment, SQL error, or ransomware event can cause permanent data loss with no recovery path.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set backup_retention_period = 14 (or higher) for production workloads. Enable deletion_protection = true and multi_az = true for critical databases. Test restores quarterly.</div>
+                  <pre class="fix-example"><code>resource &quot;aws_db_instance&quot; &quot;main&quot; {
+  backup_retention_period    = 14
+  backup_window              = &quot;03:00-04:00&quot;
+  deletion_protection        = true
+  multi_az                   = true
+  skip_final_snapshot        = false
+  final_snapshot_identifier  = &quot;${var.db_name}-final&quot;
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-RDS-002</code>
+                    <strong>RDS instance storage not encrypted</strong>
+                  </div>
+                  <p class="rec-desc">Unencrypted RDS storage exposes data if the underlying EBS volume is accessed directly or if a snapshot is shared. Encryption at rest is a CIS AWS Benchmark Level 1 requirement.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set storage_encrypted = true and specify a kms_key_id. Note: encryption can only be enabled at creation time; for existing unencrypted instances, snapshot and restore to an encrypted instance.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-NET-001</code>
+                    <strong>EKS cluster API server endpoint publicly accessible — unrestricted public endpoint</strong>
+                  </div>
+                  <p class="rec-desc">An EKS cluster with endpoint_public_access = true exposes the Kubernetes API to the internet. Even with auth requirements, this increases the attack surface significantly and is a common target for automated scanners.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set endpoint_public_access = false and endpoint_private_access = true. Access the API via VPN, Direct Connect, or AWS Systems Manager. If public access is required, restrict it with public_access_cidrs.</div>
+                  
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-NET-004</code>
+                    <strong>ALB listener using HTTP (not HTTPS) — port 80</strong>
+                  </div>
+                  <p class="rec-desc">An HTTP listener (port 80 without redirect) transmits traffic in plaintext. Sensitive cookies, authentication tokens, and user data are exposed to man-in-the-middle attacks.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Change protocol to HTTPS and attach an ACM certificate. Add a separate HTTP listener that redirects to HTTPS.</div>
+                  <pre class="fix-example"><code>resource &quot;aws_lb_listener&quot; &quot;http_redirect&quot; {
+  load_balancer_arn = aws_lb.main.arn
+  port              = &quot;80&quot;
+  protocol          = &quot;HTTP&quot;
+
+  default_action {
+    type = &quot;redirect&quot;
+    redirect {
+      port        = &quot;443&quot;
+      protocol    = &quot;HTTPS&quot;
+      status_code = &quot;HTTP_301&quot;
+    }
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AWS-LOG-004</code>
+                    <strong>GuardDuty detector disabled</strong>
+                  </div>
+                  <p class="rec-desc">GuardDuty provides threat detection for unusual API calls, potentially compromised instances, and malicious reconnaissance. A disabled detector provides zero runtime security visibility.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set enable = true on aws_guardduty_detector. Enable additional protection plans: S3, EKS, Malware Protection, RDS, Lambda.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AZ-ST-001</code>
+                    <strong>Storage Account does not enforce HTTPS</strong>
+                  </div>
+                  <p class="rec-desc">Without enable_https_traffic_only = true, data can be transmitted over unencrypted HTTP. This exposes data in transit to interception.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set enable_https_traffic_only = true in azurerm_storage_account.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AZ-ST-003</code>
+                    <strong>Storage Account allows public blob access</strong>
+                  </div>
+                  <p class="rec-desc">allow_blob_public_access = true permits containers to be configured with anonymous read access. This is a common misconfiguration leading to data exposure.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set allow_blob_public_access = false (or allow_nested_items_to_be_public = false for newer provider versions). Use SAS tokens or Azure AD for external access instead.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AZ-NET-003</code>
+                    <strong>App Service does not enforce HTTPS</strong>
+                  </div>
+                  <p class="rec-desc">Without https_only = true, Azure App Service accepts HTTP connections which transmit data in plaintext.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set https_only = true in azurerm_app_service or azurerm_linux/windows_web_app.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AZ-COM-001</code>
+                    <strong>AKS cluster without RBAC enabled</strong>
+                  </div>
+                  <p class="rec-desc">Disabling Kubernetes RBAC removes fine-grained access controls and effectively grants all authenticated users cluster-admin privileges.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set role_based_access_control_enabled = true (default in recent provider versions). Add azure_active_directory_role_based_access_control for AAD-integrated RBAC. Enable local_account_disabled = true to force AAD authentication.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AZ-COM-005</code>
+                    <strong>Azure VM OS disk without encryption</strong>
+                  </div>
+                  <p class="rec-desc">Virtual machine disks without encryption at rest expose data if the underlying storage is accessed directly.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add an azurerm_managed_disk_encryption resource or enable encryption at host using os_profile_linux_config. Use Azure Disk Encryption (ADE) for full-disk encryption with Key Vault.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">AZ-DB-003</code>
+                    <strong>Azure PostgreSQL server without SSL enforcement</strong>
+                  </div>
+                  <p class="rec-desc">ssl_enforcement_enabled = false allows unencrypted database connections. Client data, credentials, and query results travel in plaintext.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set ssl_enforcement_enabled = true and ssl_minimal_tls_version_enforced = 'TLS1_2' in azurerm_postgresql_server.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">GCP-IAM-001</code>
+                    <strong>GCP primitive IAM role used (Owner/Editor/Viewer) — role = roles/editor</strong>
+                  </div>
+                  <p class="rec-desc">Primitive roles (roles/owner, roles/editor, roles/viewer) grant broad permissions across all GCP services in the project. They violate the principle of least privilege and are explicitly discouraged by Google's IAM best practices.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Replace primitive roles with predefined or custom roles scoped to the minimum required permissions. Use roles/viewer only as a last resort. Never grant roles/owner programmatically.</div>
+                  
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://cloud.google.com/iam/docs/understanding-roles#basic" target="_blank" rel="noopener">https://cloud.google.com/iam/docs/understanding-roles#basic</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">GCP-IAM-002</code>
+                    <strong>Service account with admin or editor role — role = roles/iam.serviceAccountAdmin</strong>
+                  </div>
+                  <p class="rec-desc">Service accounts with admin or editor roles have excessive permissions. If the service account key or the workload is compromised, the attacker gains broad access to the project.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Assign the minimum set of predefined roles or a custom role. Use Workload Identity Federation to avoid service account keys entirely.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">GCP-SQL-001</code>
+                    <strong>Cloud SQL instance with public IP</strong>
+                  </div>
+                  <p class="rec-desc">A Cloud SQL instance with ipv4_enabled = true has a public IP and is potentially reachable from the internet. Even with authorized networks, this dramatically increases the attack surface.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set ipv4_enabled = false in ip_configuration and use Private IP (private_network) instead. Connect via Cloud SQL Auth Proxy.</div>
+                  <pre class="fix-example"><code>resource &quot;google_sql_database_instance&quot; &quot;main&quot; {
+  settings {
+    ip_configuration {
+      ipv4_enabled    = false
+      private_network = google_compute_network.vpc.id
+      require_ssl     = true
+    }
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">GCP-SQL-002</code>
+                    <strong>Cloud SQL instance without SSL required</strong>
+                  </div>
+                  <p class="rec-desc">Without require_ssl = true, database connections can be made without TLS, exposing data in transit.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set require_ssl = true in the ip_configuration block of google_sql_database_instance. For PostgreSQL, also set ssl_mode = 'ENCRYPTED_ONLY'.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#ea580c">HIGH</span>
+                    <code class="rule-id">GCP-SQL-003</code>
+                    <strong>Cloud SQL instance without automated backups</strong>
+                  </div>
+                  <p class="rec-desc">Disabled automated backups leave the database without a recovery point in case of data loss or corruption.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set backup_configuration { enabled = true binary_log_enabled = true (for MySQL) start_time = '03:00' } in google_sql_database_instance settings.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">G005</code>
+                    <strong>No remote backend configured</strong>
+                  </div>
+                  <p class="rec-desc">Without a remote backend, Terraform state is stored locally. This prevents team collaboration, loses state on machine failure, and has no state locking.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Configure a remote backend (S3+DynamoDB, Azure Blob, GCS, Terraform Cloud). Enable state encryption and access control.</div>
+                  <pre class="fix-example"><code>terraform {
+  backend &quot;s3&quot; {
+    bucket         = &quot;my-tf-state&quot;
+    key            = &quot;prod/terraform.tfstate&quot;
+    region         = &quot;eu-west-1&quot;
+    encrypt        = true
+    dynamodb_table = &quot;tf-state-lock&quot;
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-S3-004</code>
+                    <strong>S3 bucket versioning not enabled</strong>
+                  </div>
+                  <p class="rec-desc">Without versioning, accidental deletions, ransomware overwrites, or application bugs can cause irreversible data loss. Versioning is mandatory for state files, backups, artifacts, and compliance data.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add aws_s3_bucket_versioning with status = 'Enabled'. Combine with a lifecycle rule to expire old versions and control costs.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-S3-005</code>
+                    <strong>S3 bucket access logging not enabled</strong>
+                  </div>
+                  <p class="rec-desc">Without access logging, there is no audit trail for GetObject/PutObject/DeleteObject operations. This impairs incident response and may violate compliance requirements (PCI-DSS, HIPAA, SOC 2).</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add aws_s3_bucket_logging pointing to a dedicated logging bucket. Alternatively, use AWS CloudTrail data events for more detailed S3 auditing.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-S3-006</code>
+                    <strong>S3 bucket policy does not enforce TLS</strong>
+                  </div>
+                  <p class="rec-desc">Without a bucket policy requiring aws:SecureTransport, clients can access the bucket over unencrypted HTTP connections.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add an aws_s3_bucket_policy with a Deny statement for Condition: { Bool: { &quot;aws:SecureTransport&quot;: &quot;false&quot; } }.</div>
+                  <pre class="fix-example"><code>{
+  &quot;Effect&quot;: &quot;Deny&quot;,
+  &quot;Principal&quot;: &quot;*&quot;,
+  &quot;Action&quot;: &quot;s3:*&quot;,
+  &quot;Resource&quot;: [&quot;arn:aws:s3:::BUCKET/*&quot;, &quot;arn:aws:s3:::BUCKET&quot;],
+  &quot;Condition&quot;: { &quot;Bool&quot;: { &quot;aws:SecureTransport&quot;: &quot;false&quot; } }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-RDS-004</code>
+                    <strong>RDS instance without deletion protection</strong>
+                  </div>
+                  <p class="rec-desc">Without deletion_protection = true, a terraform destroy or misconfigured automation can permanently delete the database and all its data.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set deletion_protection = true for all production databases. Also set skip_final_snapshot = false and final_snapshot_identifier.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-RDS-005</code>
+                    <strong>RDS instance not configured for Multi-AZ</strong>
+                  </div>
+                  <p class="rec-desc">Single-AZ RDS instances have a single point of failure. An AZ outage or hardware failure causes downtime until AWS recovers the instance (typically 1–5 min but can be longer). Multi-AZ provides automatic failover in &lt; 60 seconds.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set multi_az = true for production workloads. For Aurora, use at least 2 aurora replicas across AZs. For dev/staging, single-AZ is acceptable.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-NET-002</code>
+                    <strong>EKS cluster control plane logging not enabled — missing log types: api, audit, authenticator, controllermanager, scheduler</strong>
+                  </div>
+                  <p class="rec-desc">Without control plane logs (api, audit, authenticator, controllerManager, scheduler), it's impossible to investigate security incidents or API abuse on the cluster.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set enabled_cluster_log_types = [&quot;api&quot;, &quot;audit&quot;, &quot;authenticator&quot;, &quot;controllerManager&quot;, &quot;scheduler&quot;] in aws_eks_cluster.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-NET-005</code>
+                    <strong>VPC without flow logs</strong>
+                  </div>
+                  <p class="rec-desc">VPC Flow Logs record IP traffic to and from network interfaces. Without them, network-level forensics, anomaly detection, and compliance reporting are impossible.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Create aws_flow_log resources for all VPCs, targeting CloudWatch Logs or S3. Enable ALL traffic (not just REJECT) for full visibility.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-LOG-001</code>
+                    <strong>CloudTrail trail without KMS encryption</strong>
+                  </div>
+                  <p class="rec-desc">CloudTrail logs without encryption can be read by anyone with S3 access. Audit logs often contain sensitive API call details including request parameters.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set kms_key_id on aws_cloudtrail to encrypt logs with a dedicated KMS key. Ensure the key policy allows CloudTrail to use it.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-LOG-002</code>
+                    <strong>CloudTrail not configured for multi-region logging — is_multi_region_trail = false; include_global_service_events = false</strong>
+                  </div>
+                  <p class="rec-desc">Single-region CloudTrail trails miss API activity in other regions. Attackers often pivot to other regions to avoid detection.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set is_multi_region_trail = true and include_global_service_events = true to capture all activity including IAM, STS, and CloudFront.</div>
+                  
+                  <div class="rec-refs"><strong>📎 References:</strong> <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/receive-cloudtrail-log-files-from-multiple-regions.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/awscloudtrail/latest/userguide/receive-cloudtrail-log-files-from-multiple-regions.html</a></div>
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AWS-LOG-005</code>
+                    <strong>KMS key without automatic rotation</strong>
+                  </div>
+                  <p class="rec-desc">Without automatic key rotation, a compromised KMS key remains usable indefinitely. AWS best practice and NIST recommend annual key rotation at minimum.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set enable_key_rotation = true on aws_kms_key. AWS rotates the key material annually while retaining old versions for decryption.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-ST-002</code>
+                    <strong>Storage Account minimum TLS version below 1.2 — min_tls_version = TLS1_0</strong>
+                  </div>
+                  <p class="rec-desc">TLS 1.0 and 1.1 have known cryptographic weaknesses. Microsoft requires TLS 1.2+ as of November 2024 for all Storage Accounts.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set min_tls_version = 'TLS1_2' in azurerm_storage_account.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-ST-004</code>
+                    <strong>Storage Account network access not restricted — no network_rules block</strong>
+                  </div>
+                  <p class="rec-desc">Without a network rule with default_action = 'Deny', the storage account is reachable from any public IP. This exposes data to internet access.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add a network_rules block with default_action = 'Deny' and explicitly allow required virtual network subnets and IP ranges.</div>
+                  <pre class="fix-example"><code>resource &quot;azurerm_storage_account&quot; &quot;example&quot; {
+  network_rules {
+    default_action             = &quot;Deny&quot;
+    ip_rules                   = [&quot;10.0.0.0/24&quot;]
+    virtual_network_subnet_ids = [azurerm_subnet.example.id]
+    bypass                     = [&quot;AzureServices&quot;]
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-COM-002</code>
+                    <strong>AKS cluster without network policy</strong>
+                  </div>
+                  <p class="rec-desc">Without a Kubernetes NetworkPolicy, all pods can communicate with each other by default. A compromised pod can reach any service in the cluster, enabling lateral movement.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set network_profile { network_policy = 'azure' } or 'calico'. Then define Kubernetes NetworkPolicy resources to restrict pod-to-pod traffic.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-COM-003</code>
+                    <strong>AKS API server not restricted to authorized IPs</strong>
+                  </div>
+                  <p class="rec-desc">Without api_server_authorized_ip_ranges, the Kubernetes API server is accessible from any IP. Even with auth, this creates unnecessary attack surface.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set api_server_authorized_ip_ranges in the api_server_access_profile block to restrict to VPN/office IP ranges.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-NET-004</code>
+                    <strong>Key Vault network access not restricted — no network_acls block</strong>
+                  </div>
+                  <p class="rec-desc">A Key Vault accessible from all networks increases the attack surface for secret exfiltration if authentication is compromised.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add network_acls { default_action = 'Deny' bypass = ['AzureServices'] ip_rules = [...] virtual_network_subnet_ids = [...] } to azurerm_key_vault.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-COM-004</code>
+                    <strong>Key Vault without purge protection — purge_protection_enabled not set; soft_delete_retention_days = 0 (min 7)</strong>
+                  </div>
+                  <p class="rec-desc">Without purge_protection_enabled = true, a Key Vault and all its secrets/keys can be permanently purged after soft-deletion. This can cause application outages and compliance violations if cryptographic keys are irrecoverably lost.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set purge_protection_enabled = true and soft_delete_retention_days = 90 on azurerm_key_vault.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-DB-001</code>
+                    <strong>Azure SQL Server minimum TLS version below 1.2 — minimum_tls_version = 1.0</strong>
+                  </div>
+                  <p class="rec-desc">SQL Server connections over TLS &lt; 1.2 are vulnerable to known protocol downgrade attacks. Microsoft deprecated TLS 1.0/1.1 for Azure SQL in 2022.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set minimum_tls_version = '1.2' in azurerm_sql_server or azurerm_mssql_server.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-MON-001</code>
+                    <strong>Azure Monitor Activity Log retention below 365 days — retention_days = 30 &lt; 365</strong>
+                  </div>
+                  <p class="rec-desc">Activity logs retained for less than 1 year may not satisfy regulatory requirements (PCI DSS, HIPAA, ISO 27001) and hinder long-term forensic analysis.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set retention_policy { enabled = true days = 365 } in azurerm_monitor_log_profile.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">AZ-MON-002</code>
+                    <strong>Microsoft Defender for Cloud not enabled for resource type — tier = Free for VirtualMachines</strong>
+                  </div>
+                  <p class="rec-desc">Azure Security Center / Defender for Cloud provides threat detection, vulnerability assessment, and compliance monitoring. Disabling it or using the free tier removes critical security telemetry.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set tier = 'Standard' in azurerm_security_center_subscription_pricing for resource_type: VirtualMachines, SqlServers, AppServices, StorageAccounts, KubernetesService, ContainerRegistry, KeyVaults.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">GCP-GCS-003</code>
+                    <strong>GCS bucket versioning not enabled</strong>
+                  </div>
+                  <p class="rec-desc">Without versioning, object deletions and overwrites are permanent and unrecoverable.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add a versioning block with enabled = true to google_storage_bucket.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">GCP-GCE-001</code>
+                    <strong>GCE instance without OS Login enabled</strong>
+                  </div>
+                  <p class="rec-desc">Without OS Login, SSH key management is manual and error-prone. OS Login integrates SSH access with Google IAM, enabling centralized access control, MFA, and audit logging.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set metadata = { enable-oslogin = 'TRUE' } in google_compute_instance. Enable OS Login at project level via google_compute_project_metadata.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">GCP-GCE-002</code>
+                    <strong>GCE instance has a public IP address</strong>
+                  </div>
+                  <p class="rec-desc">Assigning a public IP to a compute instance exposes it directly to the internet. Even with firewall rules, this increases attack surface and risks misconfiguration.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Remove access_config blocks from network_interface to avoid assigning public IPs. Use Cloud NAT for outbound internet access and IAP TCP tunneling for admin access.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#d97706">MEDIUM</span>
+                    <code class="rule-id">GCP-IAM-003</code>
+                    <strong>GCP project audit logs not configured</strong>
+                  </div>
+                  <p class="rec-desc">Without DATA_READ and DATA_WRITE audit logs enabled, there is no record of who read or modified data. Admin Activity logs are always on, but data access logs must be explicitly enabled.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add google_project_iam_audit_config with service = 'allServices' and audit_log_config for DATA_READ, DATA_WRITE, and ADMIN_READ.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">G004</code>
+                    <strong>Provider version not pinned — version not pinned</strong>
+                  </div>
+                  <p class="rec-desc">Unpinned provider versions can cause silent breaking changes when new provider versions are released. This leads to plan drift across environments and unreproducible deployments.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Pin provider versions in the terraform.required_providers block: version = &quot;~&gt; 5.0&quot;. Also set required_version for the Terraform binary.</div>
+                  <pre class="fix-example"><code>terraform {
+  required_version = &quot;~&gt; 1.7&quot;
+  required_providers {
+    aws = {
+      source  = &quot;hashicorp/aws&quot;
+      version = &quot;~&gt; 5.40&quot;
+    }
+  }
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">G002</code>
+                    <strong>Missing required resource tags</strong>
+                  </div>
+                  <p class="rec-desc">Resources without standard tags hinder cost allocation, ownership tracking, and compliance reporting. Tags are mandatory for FinOps governance.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add a 'tags' (AWS/Azure) or 'labels' (GCP) block with at minimum: {required_tags}. Use a locals block with common tags to avoid repetition.</div>
+                  <pre class="fix-example"><code>locals {
+  common_tags = {
+    environment = &quot;production&quot;
+    owner       = &quot;platform-team&quot;
+    project     = &quot;my-project&quot;
+  }
+}
+
+resource &quot;aws_instance&quot; &quot;web&quot; {
+  # ...
+  tags = merge(local.common_tags, { Name = &quot;web-server&quot; })
+}</code></pre>
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">AWS-EC2-004</code>
+                    <strong>Security group allows all outbound traffic</strong>
+                  </div>
+                  <p class="rec-desc">Unrestricted egress allows a compromised instance to exfiltrate data, participate in DDoS attacks, or reach C2 servers. Restrictive egress rules are a critical defence-in-depth control.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Restrict egress to only required destinations and ports. At minimum, deny port 25 (SMTP) to prevent spam relay.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">AWS-NET-003</code>
+                    <strong>ALB/ELB without access logs enabled</strong>
+                  </div>
+                  <p class="rec-desc">Load balancer access logs capture request details including source IP, response codes, and latencies. Without them, incident response and performance analysis are severely impaired.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add access_logs { bucket = aws_s3_bucket.logs.id enabled = true } to all aws_lb and aws_alb resources.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">AWS-LOG-003</code>
+                    <strong>CloudTrail log file validation disabled</strong>
+                  </div>
+                  <p class="rec-desc">Without log file validation, it's impossible to detect whether CloudTrail logs have been tampered with or deleted. This undermines forensic integrity.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set enable_log_file_validation = true. This creates a digest file signed with the AWS CloudTrail private key.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">AWS-LOG-006</code>
+                    <strong>Lambda function without X-Ray tracing</strong>
+                  </div>
+                  <p class="rec-desc">Lambda functions without X-Ray tracing have limited observability for performance issues, cold starts, and downstream service failures.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Set tracing_config { mode = 'Active' } on aws_lambda_function. Also consider enabling CloudWatch Logs with an appropriate retention period.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">GCP-GCS-002</code>
+                    <strong>GCS bucket without access logging</strong>
+                  </div>
+                  <p class="rec-desc">Without logging enabled, there is no audit trail for bucket access operations. This impairs incident response and may violate data governance policies.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add a logging block to google_storage_bucket with log_bucket pointing to a dedicated logging bucket.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">GCP-GCE-004</code>
+                    <strong>GCE instance without Shielded VM features</strong>
+                  </div>
+                  <p class="rec-desc">Shielded VMs provide verifiable integrity of boot firmware, kernel, and OS. Without it, rootkits and bootkits can persist undetected.</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add shielded_instance_config { enable_secure_boot = true enable_vtpm = true enable_integrity_monitoring = true } to google_compute_instance.</div>
+                  
+                  
+                </div>
+                <div class="rec-card">
+                  <div class="rec-header">
+                    <span class="badge" style="background:#0891b2">LOW</span>
+                    <code class="rule-id">GCP-GCE-003</code>
+                    <strong>GCE disk without customer-managed encryption key</strong>
+                  </div>
+                  <p class="rec-desc">Google-managed encryption is applied by default, but customer-managed keys (CMEK) give you control over key rotation, revocation, and compliance requirements (FIPS 140-2, ISO 27001, PCI DSS).</p>
+                  <div class="rec-fix"><strong>🔧 Fix:</strong> Add disk_encryption_key { kms_key_self_link = google_kms_crypto_key.key.self_link } to google_compute_disk and boot_disk in google_compute_instance.</div>
+                  
+                  
+                </div>
+  </section>
+
+  <footer>
+    Generated by <strong>infracheck v2.0.0</strong> &nbsp;·&nbsp;
+    <a href="https://github.com/asier-caballero/infracheck" style="color:#60a5fa">github.com/asier-caballero/infracheck</a>
+    &nbsp;·&nbsp; Author: <a href="https://linkedin.com/in/asier-caballero" style="color:#60a5fa">Asier Caballero</a>
+  </footer>
+</div>
+</body>
+</html>
