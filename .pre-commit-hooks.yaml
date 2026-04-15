@@ -1,0 +1,9 @@
+- id: infracheck
+  name: infracheck — Terraform security scanner
+  description: Scan staged Terraform files for misconfigurations before commit.
+  language: python
+  entry: infracheck scan
+  args: [--fail-on, HIGH, --min-severity, LOW]
+  files: \.tf$
+  pass_filenames: false
+  additional_dependencies: ["infracheck==2.0.0"]

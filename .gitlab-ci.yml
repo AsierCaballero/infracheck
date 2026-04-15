@@ -1,0 +1,62 @@
+stages:
+  - validate
+  - security
+  - report
+
+variables:
+  INFRACHECK_VERSION: "2.0.0"
+  TF_PATH: "./infra"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip/
+
+infracheck:scan:
+  stage: security
+  image: python:3.12-slim
+  before_script:
+    - pip install infracheck==${INFRACHECK_VERSION} -q
+  script:
+    - infracheck scan ${TF_PATH} --min-severity LOW
+    - infracheck scan ${TF_PATH} --output junit --output-file gl-infracheck.xml
+    - infracheck scan ${TF_PATH} --output sarif --output-file gl-infracheck.sarif
+    - infracheck scan ${TF_PATH} --fail-on HIGH --baseline .infracheck-baseline.json
+  artifacts:
+    when: always
+    reports:
+      junit: gl-infracheck.xml
+      sast: gl-infracheck.sarif
+    paths:
+      - gl-infracheck.xml
+      - gl-infracheck.sarif
+    expire_in: 30 days
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+infracheck:report:
+  stage: report
+  image: python:3.12-slim
+  before_script:
+    - pip install infracheck==${INFRACHECK_VERSION} -q
+  script:
+    - infracheck scan ${TF_PATH} --output html --output-file infracheck-report.html
+  artifacts:
+    paths:
+      - infracheck-report.html
+    expire_in: 7 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+infracheck:baseline:
+  stage: security
+  image: python:3.12-slim
+  before_script:
+    - pip install infracheck==${INFRACHECK_VERSION} -q
+  script:
+    - infracheck baseline ${TF_PATH} --output .infracheck-baseline.json
+  artifacts:
+    paths:
+      - .infracheck-baseline.json
+  when: manual

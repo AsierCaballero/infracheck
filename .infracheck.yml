@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────
+# infracheck configuration  — v2.0
+# Full reference: https://github.com/asier-caballero/infracheck
+# ─────────────────────────────────────────────────────────
+
+# Minimum severity level to display in reports
+# Options: CRITICAL | HIGH | MEDIUM | LOW
+min_severity: LOW
+
+# Exit code 1 when findings at this level or above are found (great for CI)
+# Options: CRITICAL | HIGH | MEDIUM | LOW  — comment out to never fail
+fail_on: HIGH
+
+# Default output format
+# Options: terminal | json | html | sarif | junit
+output: terminal
+
+# Baseline file — suppress previously known findings
+# Run "infracheck baseline ./infra/" to generate this file
+baseline: .infracheck-baseline.json
+
+rules:
+  # ── Disable specific rules ──────────────────────────────
+  disabled: []
+  # Examples:
+  #   - G002         # Don't enforce tags (free-form projects)
+  #   - AWS-RDS-005  # Don't require Multi-AZ (cost: not needed for dev)
+  #   - G005         # Don't require remote backend (local dev)
+
+  # ── Per-rule overrides ──────────────────────────────────
+  overrides: {}
+  # Examples:
+  #
+  # Downgrade a rule to MEDIUM instead of HIGH:
+  #   AWS-EC2-002:
+  #     severity: MEDIUM
+  #
+  # Ignore specific resources for a rule:
+  #   AWS-RDS-005:
+  #     ignore_resources:
+  #       - aws_db_instance.staging
+  #       - aws_db_instance.dev
+  #
+  # Completely disable a rule for certain resources:
+  #   G003:
+  #     ignore_resources:
+  #       - aws_instance.gpu_training_node
+
+paths:
+  # ── Glob patterns to exclude from scanning ──────────────
+  ignore:
+    - .terraform/**
+    - "**/.terraform/**"
+    - "**/examples/**"
+    - "**/test/**"
+    - "**/tests/**"
+    - "**/fixtures/**"
+  # ── Only scan these paths (leave empty to scan everything) ──
+  include: []
+
+best_practices:
+  # ── Tags/labels that every cloud resource must have ─────
+  required_tags:
+    - environment
+    - owner
+    - project
+  # Add more as needed:
+  #   - cost_center
+  #   - team
+  #   - managed_by

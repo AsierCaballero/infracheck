@@ -1,0 +1,12 @@
+repos:
+  - repo: local
+    hooks:
+      - id: infracheck
+        name: infracheck — Terraform security scan
+        language: python
+        additional_dependencies: ["infracheck==2.0.0"]
+        entry: infracheck scan
+        args: ["--fail-on", "HIGH", "--min-severity", "MEDIUM"]
+        types: [file]
+        files: \.tf$
+        pass_filenames: false   # scan the whole repo, not just staged files

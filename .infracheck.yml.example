@@ -1,0 +1,73 @@
+# infracheck configuration — v2.0.0
+# Reference: https://github.com/asier-caballero/infracheck
+
+# ── Output ────────────────────────────────────────────────────────────────────
+
+# Minimum severity to display in terminal output
+min_severity: LOW
+
+# Exit code 1 if findings at this severity or above exist (CI/CD)
+fail_on: HIGH
+
+# Default output format
+output: terminal
+
+# ── Baseline ──────────────────────────────────────────────────────────────────
+
+# Suppress known findings — only report NEW issues in CI
+# baseline: .infracheck-baseline.json
+
+# ── Rules ─────────────────────────────────────────────────────────────────────
+
+rules:
+  # Completely disable specific rules
+  disabled:
+    # - G002          # Disable missing tags check (if tagging is enforced elsewhere)
+    # - AWS-RDS-005   # Disable Multi-AZ check for non-production environments
+
+  # Override severity or ignore specific resources
+  overrides:
+    # G003:
+    #   severity: LOW                   # Downgrade oversized instance to LOW
+    # AWS-RDS-005:
+    #   ignore_resources:
+    #     - aws_db_instance.staging     # Ignore staging DB (single-AZ OK)
+    #     - aws_db_instance.dev
+    # AWS-EC2-004:
+    #   severity: INFO                  # Downgrade all-egress to INFO
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+
+paths:
+  # Glob patterns to exclude from scanning
+  ignore:
+    - .terraform/**
+    - "**/.terraform/**"
+    - "**/examples/**"
+    - "**/test/**"
+    - "**/tests/**"
+    - "**/fixtures/**"
+  # If specified, only these paths are scanned
+  # include:
+  #   - infra/prod/**
+  #   - modules/**
+
+# ── Best practices ────────────────────────────────────────────────────────────
+
+best_practices:
+  # Required tags / labels on all cloud resources
+  required_tags:
+    - environment
+    - owner
+    - project
+  # Uncomment to add more required tags:
+  # - cost_center
+  # - team
+  # - managed_by
+
+# ── FinOps ────────────────────────────────────────────────────────────────────
+
+# Additional instance families to flag as "oversized" (beyond built-in list)
+# large_instance_families:
+#   - m6i.8xlarge
+#   - r6g.4xlarge

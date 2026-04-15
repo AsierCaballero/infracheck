@@ -1,0 +1,60 @@
+name: Terraform Security Scan
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "**.tf"
+      - ".infracheck.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**.tf"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write   # for SARIF upload to GitHub Security tab
+
+jobs:
+  infracheck:
+    name: infracheck scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install infracheck
+        run: pip install infracheck==2.0.0
+
+      - name: Run scan (terminal output)
+        run: infracheck scan ./infra/ --min-severity LOW
+        continue-on-error: true   # Don't fail yet — we want artifacts first
+
+      - name: Generate SARIF report
+        run: infracheck scan ./infra/ --output sarif --output-file results.sarif
+
+      - name: Upload SARIF to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
+          category: infracheck
+
+      - name: Generate HTML report
+        run: infracheck scan ./infra/ --output html --output-file infracheck-report.html
+
+      - name: Upload HTML report as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: infracheck-report
+          path: infracheck-report.html
+          retention-days: 30
+
+      - name: Fail on HIGH or CRITICAL findings
+        run: infracheck scan ./infra/ --fail-on HIGH --baseline .infracheck-baseline.json
+        # Produces exit code 1 if HIGH/CRITICAL findings not in baseline
